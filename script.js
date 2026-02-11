@@ -19,16 +19,14 @@ document.addEventListener('DOMContentLoaded', () => {
         banner.classList.remove('hidden');
         reopenBtn.classList.add('hidden');
 
-        // Reset progress bar animation
-        timerProgress.style.transition = 'none';
-        timerProgress.style.transform = 'scaleX(1)';
+        // Reset progress bar animation by removing class and reflowing
+        timerProgress.classList.remove('animating');
         
         // Force reflow
         void timerProgress.offsetWidth;
 
         // Start animation
-        timerProgress.style.transition = `transform ${DURATION}ms linear`;
-        timerProgress.style.transform = 'scaleX(0)';
+        timerProgress.classList.add('animating');
 
         updateCountdown();
     }

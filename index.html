@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exkluzivní Slevová Kampaň</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Main Content Placeholder to show the banner overlaying something -->
+    <main class="content-placeholder">
+      <h1>Vítejte v našem obchodě</h1>
+      <p>Prohlédněte si naši nejnovější kolekci.</p>
+      <div class="card-grid">
+        <div class="card"></div>
+        <div class="card"></div>
+        <div class="card"></div>
+      </div>
+    </main>
+
+    <!-- Top Promo Banner -->
+    <div id="promoBanner" class="promo-banner">
+      <div class="banner-content">
+        <div class="timer-bar">
+          <div class="progress" id="timerProgress"></div>
+        </div>
+        <div class="text-container">
+          <span class="badge">JEN TEĎ</span>
+          <h2>SLEVA 50% NA VŠE!</h2>
+          <p>Nabídka vyprší za <span id="countdown">10</span> sekund</p>
+        </div>
+        <button class="cta-btn">ZÍSKAT SLEVU</button>
+        <button class="close-btn" id="closeBannerBtn" aria-label="Zavřít">
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Action Button (Hidden initially) -->
+    <button
+      id="reopenBtn"
+      class="reopen-btn hidden"
+      aria-label="Zobrazit slevu"
+    >
+      <span class="btn-icon">%</span>
+      <span class="btn-text">Ukázat slevu</span>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>

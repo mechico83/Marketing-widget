@@ -1,0 +1,263 @@
+:root {
+  --primary-gradient: linear-gradient(
+    135deg,
+    #ff3cac 0%,
+    #784ba0 50%,
+    #2b86c5 100%
+  );
+  --accent-color: #ffd700;
+  --text-color: #ffffff;
+  --dark-bg: #1a1a1a;
+  --font-main: "Outfit", sans-serif;
+  --transition-speed: 0.5s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: #f4f4f4;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* Placeholder Content Styles */
+.content-placeholder {
+  max-width: 1200px;
+  margin: 120px auto 0; /* Space for the banner */
+  padding: 2rem;
+  text-align: center;
+  opacity: 0.5;
+  pointer-events: none; /* Focus is on the widget */
+}
+
+.content-placeholder h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--dark-bg);
+}
+
+.card-grid {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.card {
+  width: 200px;
+  height: 300px;
+  background: #ddd;
+  border-radius: 12px;
+}
+
+/* --- Promo Banner Styles --- */
+.promo-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--primary-gradient);
+  color: var(--text-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  transform: translateY(0);
+  transition:
+    transform var(--transition-speed) cubic-bezier(0.16, 1, 0.3, 1),
+    opacity var(--transition-speed) ease;
+  overflow: hidden;
+}
+
+.promo-banner.hidden {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.banner-content {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* Timer Bar */
+.timer-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.progress {
+  height: 100%;
+  background: var(--accent-color);
+  width: 100%;
+  transform-origin: left;
+  /* Animation handled by JS/CSS class */
+}
+
+/* Typography */
+.text-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  backdrop-filter: blur(5px);
+}
+
+.promo-banner h2 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.promo-banner p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-top: 5px;
+}
+
+#countdown {
+  font-weight: 700;
+  color: var(--accent-color);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons inside banner */
+.cta-btn {
+  background: var(--text-color);
+  color: #784ba0;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cta-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 2rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  line-height: 1;
+  padding: 0 10px;
+}
+
+.close-btn:hover {
+  color: #fff;
+}
+
+/* --- Floating Button Styles --- */
+.reopen-btn {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  background: var(--primary-gradient);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 25px;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+
+  display: flex;
+  align-items: center;
+  width: auto;
+
+  /* Initial State for appearing */
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.4s ease;
+}
+
+.reopen-btn.hidden {
+  transform: translateY(100px) scale(0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reopen-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(120, 75, 160, 0.4);
+}
+
+.btn-icon {
+  background: rgba(255, 255, 255, 0.2);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .banner-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+    padding: 2rem 1rem;
+  }
+
+  .text-container {
+    align-items: center;
+  }
+
+  .promo-banner h2 {
+    font-size: 1.8rem;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+
+  .reopen-btn {
+    bottom: 20px;
+    left: 20px;
+    padding: 12px 20px;
+  }
+}
